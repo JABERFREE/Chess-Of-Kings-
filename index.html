@@ -1,9 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  ca-app-pub-8326203252240169~3004737475
-  ca-app-pub-8326203252240169/4187112151
   <meta name="google-site-verification" content="ldHqQqsBJ_FL6eSmD57Zn6J29r5HWX-374bbj4X9ePo" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -413,6 +410,19 @@
     .move-gold { color: #fde073; font-weight: 600; }
     .move-bronze { color: #e69d5c; font-weight: 600; }
 
+    /* تنسيق حاوية الإعلان لتكون مرتبة داخل اللوحة الجانبية */
+    .ad-container {
+      background: rgba(10, 14, 23, 0.5);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.755rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
     /* نافذة الترقية */
     .modal-overlay {
       position: fixed;
@@ -539,6 +549,12 @@
       <div class="history-box">
         <div class="history-header">سجل النقلات</div>
         <div class="moves-list" id="movesList"></div>
+      </div>
+
+      <!-- حاوية الإعلان المرتبة (مكان ظهور معرّفات وحدات أدموب) -->
+      <div class="ad-container">
+        ca-app-pub-8326203252240169~3004737475<br>
+        ca-app-pub-8326203252240169/4187112151
       </div>
     </aside>
   </main>
@@ -801,7 +817,6 @@
         selected = { r, c };
         legalMoves = getLegalMoves(r, c);
       } else {
-        // إذا نقر المستخدم على خانة خاطئة ليس فيها قطته
         if (board[r][c] && board[r][c].color !== turn) {
           playSound('illegal');
         }
@@ -838,9 +853,9 @@
       if (captured) {
         if (turn === 'g') capturedByGold.push(captured);
         else capturedByBronze.push(captured);
-        playSound('capture'); // صوت أسر الأصول
+        playSound('capture');
       } else {
-        playSound('move'); // صوت الحركة العادية
+        playSound('move');
       }
 
       board[tr][tc] = promoType ? { type: promoType, color: piece.color } : piece;
@@ -851,7 +866,6 @@
       legalMoves = [];
       turn = turn === 'g' ? 'b' : 'g';
 
-      // فحص إذا كان الخصم أصبح تحت التهديد (كش ملك)
       if (isInCheck(board, turn)) {
         setTimeout(() => playSound('check'), 200);
       }
@@ -912,7 +926,6 @@
         capturedByGold: [],
         capturedByBronze: []
       };
-      // استعادة الحالة الكاملة
       board = prev.board.map(row => row.map(cell => cell ? { ...cell } : null));
       turn = prev.turn;
       lastMove = prev.lastMove;
