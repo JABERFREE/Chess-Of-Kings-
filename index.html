@@ -410,19 +410,6 @@
     .move-gold { color: #fde073; font-weight: 600; }
     .move-bronze { color: #e69d5c; font-weight: 600; }
 
-    /* تنسيق حاوية الإعلان لتكون مرتبة داخل اللوحة الجانبية */
-    .ad-container {
-      background: rgba(10, 14, 23, 0.5);
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-      margin-top: 10px;
-      font-size: 0.755rem;
-      color: var(--text-muted);
-      word-break: break-all;
-    }
-
     /* نافذة الترقية */
     .modal-overlay {
       position: fixed;
@@ -550,12 +537,6 @@
         <div class="history-header">سجل النقلات</div>
         <div class="moves-list" id="movesList"></div>
       </div>
-
-      <!-- حاوية الإعلان المرتبة (مكان ظهور معرّفات وحدات أدموب) -->
-      <div class="ad-container">
-        ca-app-pub-8326203252240169~3004737475<br>
-        ca-app-pub-8326203252240169/4187112151
-      </div>
     </aside>
   </main>
 
@@ -589,7 +570,6 @@
         const now = audioCtx.currentTime;
 
         if (type === 'move') {
-          // صوت خفيف هادئ لحركة القطعة العادية
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(320, now);
           osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
@@ -598,7 +578,6 @@
           osc.start(now);
           osc.stop(now + 0.08);
         } else if (type === 'capture') {
-          // صوت حاد وقوي عند أسر قطعة
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(220, now);
           osc.frequency.setValueAtTime(440, now + 0.04);
@@ -607,16 +586,14 @@
           osc.start(now);
           osc.stop(now + 0.15);
         } else if (type === 'check') {
-          // صوت إنذار مزدوج عند وضع الملك تحت التهديد (كش ملك)
           osc.type = 'square';
-          osc.frequency.setValueAtTime(587.33, now); // D5
-          osc.frequency.setValueAtTime(880, now + 0.1); // A5
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
           osc.start(now);
           osc.stop(now + 0.25);
         } else if (type === 'illegal') {
-          // صوت خطأ عند محاولة حركة غير قانونية
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(130, now);
           osc.frequency.setValueAtTime(100, now + 0.1);
